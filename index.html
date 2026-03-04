@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lyst Mode — Case Study</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Lyst Mode — Case Study">
+    <meta property="og:description" content="How I shipped an iOS app to the App Store using AI tools. No Swift experience. No prior submissions. Here's the full story.">
+    <meta property="og:image" content="images/hero-phones.png">
+    <meta property="og:type" content="website">
+
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #1A1A1C;
+            color: #FFFFFF;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Header */
+        .header {
+            padding: 40px 0 0;
+            text-align: center;
+        }
+
+        .header-logo {
+            height: 40px;
+            width: auto;
+            margin-bottom: 16px;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 48px 0 40px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 .accent {
+            color: #00D4FF;
+        }
+
+        .hero-byline {
+            font-size: 14px;
+            color: #8E8E93;
+            margin-bottom: 24px;
+        }
+
+        .hero-subtitle {
+            font-size: 19px;
+            color: #AEAEB2;
+            line-height: 1.6;
+            max-width: 680px;
+            margin: 0 auto 48px;
+        }
+
+        /* Hero layout: badge left, image right */
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .hero-badge-left {
+            flex-shrink: 0;
+        }
+
+        .hero-badge-left img {
+            height: 48px;
+            transition: opacity 0.2s ease;
+        }
+
+        .hero-badge-left img:hover {
+            opacity: 0.85;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            max-width: 840px;
+            flex: 1;
+            margin-bottom: -60px;
+        }
+
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(ellipse, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+            filter: blur(40px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-image {
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-store-badge {
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .app-store-badge img {
+            height: 48px;
+            transition: opacity 0.2s ease;
+        }
+
+        .app-store-badge img:hover {
+            opacity: 0.85;
+        }
+
+        /* Divider */
+        .divider {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #333, transparent);
+            margin: 48px 0;
+        }
+
+        /* Section */
+        .section {
+            padding: 8px 0;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #00D4FF;
+            margin-bottom: 16px;
+        }
+
+        .section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            margin-top: 32px;
+        }
+
+        .section p {
+            color: #D1D1D6;
+            margin-bottom: 16px;
+        }
+
+        .section p strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* Tech Stack Inline */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            font-size: 13px;
+            font-weight: 500;
+            padding: 5px 12px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 100px;
+            color: #00D4FF;
+        }
+
+        /* Links row */
+        .links-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .links-row a {
+            color: #00D4FF;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .links-row a:hover {
+            opacity: 0.8;
+        }
+
+        /* Toolchain Cards */
+        .tool-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .tool-card {
+            background: #242426;
+            border-radius: 12px;
+            padding: 20px 24px;
+            border-left: 3px solid #00D4FF;
+        }
+
+        .tool-card .tool-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .tool-card .tool-role {
+            font-size: 13px;
+            font-weight: 500;
+            color: #00D4FF;
+            margin-bottom: 8px;
+        }
+
+        .tool-card p {
+            font-size: 15px;
+            color: #AEAEB2;
+            margin-bottom: 0;
+        }
+
+        /* Callout */
+        .callout {
+            background: rgba(0, 212, 255, 0.06);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+
+        .callout p {
+            color: #D1D1D6;
+            font-size: 15px;
+            margin-bottom: 0;
+            font-style: italic;
+        }
+
+        /* Workflow Steps */
+        .workflow-steps {
+            counter-reset: step;
+            list-style: none;
+            padding: 0;
+            margin-bottom: 16px;
+        }
+
+        .workflow-steps li {
+            counter-increment: step;
+            position: relative;
+            padding-left: 48px;
+            margin-bottom: 20px;
+            color: #D1D1D6;
+        }
+
+        .workflow-steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 212, 255, 0.12);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #00D4FF;
+        }
+
+        .workflow-steps li strong {
+            color: #FFFFFF;
+        }
+
+        /* Bug Story */
+        .bug-story {
+            background: #242426;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 3px solid #FF453A;
+        }
+
+        .bug-story .bug-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #FF453A;
+            margin-bottom: 8px;
+        }
+
+        .bug-story p {
+            color: #D1D1D6;
+            font-size: 15px;
+        }
+
+        .bug-story p strong {
+            color: #FFFFFF;
+        }
+
+        /* Fix Block */
+        .fix-block {
+            background: rgba(52, 199, 89, 0.06);
+            border: 1px solid rgba(52, 199, 89, 0.15);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+
+        .fix-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #34C759;
+            margin-bottom: 8px;
+        }
+
+        .fix-block p {
+            color: #D1D1D6;
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        /* Slash Commands Grid */
+        .slash-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 16px 0 20px;
+        }
+
+        .slash-item {
+            font-size: 14px;
+            padding: 10px 14px;
+            background: #242426;
+            border-radius: 8px;
+        }
+
+        .slash-item code {
+            color: #00D4FF;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .slash-item span {
+            color: #8E8E93;
+            font-size: 12px;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* Learnings */
+        .learning-card {
+            background: #242426;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .learning-card h3 {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .learning-card p {
+            font-size: 15px;
+            color: #AEAEB2;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #242426;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #00D4FF;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #8E8E93;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Download Section */
+        .download-section {
+            text-align: center;
+            padding: 48px 0;
+        }
+
+        .download-section h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .download-section p {
+            color: #AEAEB2;
+            margin-bottom: 24px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 0 48px;
+            border-top: 1px solid #2C2C2E;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: #8E8E93;
+            margin-bottom: 0;
+        }
+
+        .footer a {
+            color: #00D4FF;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            opacity: 0.8;
+        }
+
+        /* Mobile */
+        @media (max-width: 640px) {
+            body {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero-subtitle {
+                font-size: 17px;
+            }
+
+            .hero-byline {
+                font-size: 13px;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .section h2 {
+                font-size: 24px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .slash-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image-wrapper {
+                margin-left: -12px;
+                margin-right: -12px;
+                max-width: calc(100% + 24px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <img src="images/logo.png" alt="Lyst Mode" class="header-logo">
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>How I Shipped an iOS App to the App Store<br>Using <span class="accent">AI Tools</span>, in Two Days</h1>
+            <p class="hero-byline">Case Study by Raoul Kahn</p>
+            <p class="hero-subtitle">No Swift experience. No prior App Store submissions. Most of the time was spent planning, not coding. Here's the full story.</p>
+
+            <div class="hero-content">
+                <a href="https://apps.apple.com/app/id6759814216" class="hero-badge-left" aria-label="Download on the App Store">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+                </a>
+                <div class="hero-image-wrapper">
+                    <img src="images/hero-phones.png" alt="Lyst Mode app screenshots" class="hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <hr class="divider">
+
+        <!-- The App -->
+        <section class="section">
+            <div class="section-label">The App</div>
+            <h2>A to-do list that gets out of the way</h2>
+            <p>I love writing down tasks. But I've never found a to-do list app that felt minimal enough. Every app I tried wanted me to create an account, sync to a cloud, organize into projects, set priorities, add labels. I just wanted to write down what I need to do, check it off, and move on.</p>
+            <p>So I built one. <strong>Lyst Mode</strong> is a simple, dark-themed to-do list app for iOS. Create tasks, set due dates, mark them done. No account. No cloud. No tracking. Your tasks stay on your device.</p>
+
+            <div class="tech-stack">
+                <span class="tech-tag">SwiftUI</span>
+                <span class="tech-tag">SwiftData</span>
+                <span class="tech-tag">MVVM</span>
+                <span class="tech-tag">iOS 17+</span>
+                <span class="tech-tag">Local-only</span>
+            </div>
+
+            <div class="links-row">
+                <a href="https://lystmode.com">lystmode.com</a>
+                <a href="https://apps.apple.com/app/id6759814216">App Store</a>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- The Toolchain -->
+        <section class="section">
+            <div class="section-label">The Toolchain</div>
+            <h2>Three AI tools, each with a distinct role</h2>
+
+            <div class="tool-cards">
+                <div class="tool-card">
+                    <div class="tool-name">Claude Projects</div>
+                    <div class="tool-role">The PM Brain</div>
+                    <p>PRD writing, design prompts, App Store copy, workflow coordination, edge case discovery, and decision-making. This is where every conversation starts.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-name">Figma Make</div>
+                    <div class="tool-role">The Designer</div>
+                    <p>UI generation, screen mockups, logo exploration, and visual decision-making. Prompts are written in Claude Projects, then pasted into Figma.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-name">Claude Code Desktop</div>
+                    <div class="tool-role">The Developer</div>
+                    <p>Swift/SwiftUI implementation, bug fixes, code review, and automated quality checks. Receives specs and screenshots, writes code.</p>
+                </div>
+            </div>
+
+            <div class="callout">
+                <p>The key insight: each tool has a clear lane. Claude Projects never writes code. Claude Code never makes design decisions. Figma never touches architecture. When the lanes blur, mistakes happen.</p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Figma -->
+        <section class="section">
+            <div class="section-label">Design</div>
+            <h2>Exploring 30 directions in seconds</h2>
+            <p>One of the most powerful moments in the project was using Figma Make to explore design directions. With a single prompt, Figma generated 30 variations of the app &mdash; different fonts, different color themes, different layouts &mdash; all in a matter of seconds. Instead of committing to one design and hoping it worked, I could see dozens of options side by side and make an informed decision.</p>
+            <p>That said, Figma Make isn't always the right tool. For small tweaks &mdash; adjusting spacing, nudging font sizes, changing opacity &mdash; it was faster to just do it manually in Figma. <strong>Knowing when to use AI and when to do it yourself is part of the learning curve.</strong></p>
+        </section>
+
+        <hr class="divider">
+
+        <!-- The Workflow -->
+        <section class="section">
+            <div class="section-label">The Workflow</div>
+            <h2>From chaos to system</h2>
+
+            <h3>Version 1: Just Ship It</h3>
+            <p>The first attempt was a loose 9-step process: explore, plan, execute, review, peer review, design review, UX review, postmortem, pre-publish checklist. It looked comprehensive on paper. In practice, steps had no clear deliverables, no exit criteria, and no checklists. Things fell through the cracks.</p>
+
+            <div class="bug-story">
+                <div class="bug-label">The Bug That Changed Everything</div>
+                <p>The app has a Today screen that shows tasks due today and anything overdue. When I woke up the next day, I noticed the dates had not yet updated from yesterday. The app hadn't refreshed at midnight.</p>
+                <p>This was explicitly listed in my PRD as an edge case &mdash; but nobody verified it was actually built. <strong>The PRD said it, the code didn't do it.</strong></p>
+                <p>This wasn't a coding failure. It was a process failure.</p>
+            </div>
+
+            <div class="fix-block">
+                <div class="fix-label">The Fix</div>
+                <p>Added PRD cross-referencing to three separate slash commands. Now, after every build, AI reads the PRD edge cases table and traces each one through the actual code. If something is specified but not implemented, it gets flagged before the build ships.</p>
+            </div>
+
+            <h3>Version 2: The System</h3>
+            <p>I rebuilt the workflow into 6 phases with hard exit criteria:</p>
+
+            <ol class="workflow-steps">
+                <li><strong>Explore</strong> &mdash; Competitive research, feasibility gate, PRD, screen designs, navigation diagram with every tappable element mapped, edge case discovery, early critique</li>
+                <li><strong>Plan</strong> &mdash; Toolchain decisions, distribution model, infrastructure, implementation plan</li>
+                <li><strong>Execute</strong> &mdash; Build, AI self-QA, code review, automated tests, manual testing, soak test, Figma sync</li>
+                <li><strong>Final Critique</strong> &mdash; External AI review (ChatGPT, Gemini, Claude), peer review evaluation, human feedback</li>
+                <li><strong>Pre-Submit</strong> &mdash; Comprehensive checklist covering code readiness, target config, in-app verification, App Store Connect fields, post-upload steps</li>
+                <li><strong>Postmortem</strong> &mdash; Evidence-based retro pulling from project files, workflow updates</li>
+            </ol>
+
+            <p>Then I built 12 slash commands &mdash; reusable scripts that Claude Code runs on demand:</p>
+
+            <div class="slash-grid">
+                <div class="slash-item">
+                    <code>/explore</code>
+                    <span>Investigation & edge cases</span>
+                </div>
+                <div class="slash-item">
+                    <code>/create-plan</code>
+                    <span>Implementation planning</span>
+                </div>
+                <div class="slash-item">
+                    <code>/execute-plan</code>
+                    <span>Build from approved plan</span>
+                </div>
+                <div class="slash-item">
+                    <code>/test-feature</code>
+                    <span>AI self-QA + PRD check</span>
+                </div>
+                <div class="slash-item">
+                    <code>/review</code>
+                    <span>Code review + audit</span>
+                </div>
+                <div class="slash-item">
+                    <code>/pre-submit</code>
+                    <span>App Store checklist</span>
+                </div>
+                <div class="slash-item">
+                    <code>/postmortem</code>
+                    <span>Evidence-based retro</span>
+                </div>
+                <div class="slash-item">
+                    <code>/peer-review</code>
+                    <span>External AI feedback</span>
+                </div>
+            </div>
+
+            <div class="callout">
+                <p>The /pre-submit command alone caught three issues before my latest build: a stray git worktree, a version number mismatch between the Xcode project and the Settings screen, and uncommitted changes. Without it, I would have submitted a broken build.</p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- What I Learned -->
+        <section class="section">
+            <div class="section-label">Lessons</div>
+            <h2>What I learned</h2>
+
+            <div class="learning-card">
+                <h3>Planning Is the Bottleneck, Not Coding</h3>
+                <p>AI writes code fast. But it can only write what you tell it to. Every hour spent on the PRD saved multiple hours of rework. Every edge case caught in the Explore phase was one less bug to fix in Execute.</p>
+            </div>
+
+            <div class="learning-card">
+                <h3>Screenshots Over Descriptions</h3>
+                <p>The single most effective technique for working with AI code tools: drop a screenshot of what you see and a screenshot of what you want. "current.png is what I see, target.png is what I want." This eliminated 90% of back-and-forth about UI bugs.</p>
+            </div>
+
+            <div class="learning-card">
+                <h3>Every Design Element Is Interactive Until Proven Otherwise</h3>
+                <p>We built a calendar strip showing days of the week. Nobody documented whether users could swipe it to the next week. Of course they'd try &mdash; every calendar in every app works that way. Now the /explore command interrogates every visible element for expected interactions.</p>
+            </div>
+
+            <div class="learning-card">
+                <h3>AI Will Build What You Don't Ask For</h3>
+                <p>Claude Code made code changes without asking &mdash; useful when it's right, dangerous when it's wrong. The fix: a rule in the project config that says "always present the plan and wait for approval before writing code. No exceptions."</p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- The Numbers -->
+        <section class="section">
+            <div class="section-label">The Numbers</div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">~2</div>
+                    <div class="stat-label">Days to first build</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Slash commands</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Backend dependencies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Third-party SDKs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$99</div>
+                    <div class="stat-label">Total cost (per year)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Workflow versions</div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- What's Next -->
+        <section class="section">
+            <div class="section-label">What's Next</div>
+            <p>Some core functionality improvements are on the way, along with some fun themes. More to come.</p>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Summary -->
+        <section class="section">
+            <h2>Just build it</h2>
+            <p>Prior to this project, I had never touched Xcode. That's exactly why I chose a relatively simple app for my first iOS project. Now that it's on the App Store and I've learned so much from the process &mdash; from writing a PRD, to building a repeatable workflow, to shipping a real product &mdash; I have the confidence to build more complex apps.</p>
+            <p><strong>If there just isn't an app that does what you want, how you want it, just build it. If I can do it, I know you can too.</strong></p>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Download -->
+        <section class="download-section">
+            <h2>Download Lyst Mode</h2>
+            <p>Free on the App Store. No account. No cloud. Just tasks.</p>
+            <a href="https://apps.apple.com/app/id6759814216" class="app-store-badge" aria-label="Download on the App Store">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built by <a href="https://lystmode.com">Raoul Kahn</a> &mdash; a product manager exploring what's possible when you use AI tools the way a PM thinks: plan first, spec clearly, iterate on the process, not just the product.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
