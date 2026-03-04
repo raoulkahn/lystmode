@@ -82,7 +82,7 @@
             color: #AEAEB2;
             line-height: 1.6;
             max-width: 680px;
-            margin: 0 auto 48px;
+            margin: 0 auto 24px;
         }
 
         /* Hero layout: badge left, image right */
@@ -108,9 +108,10 @@
 
         .hero-image-wrapper {
             position: relative;
-            max-width: 840px;
-            flex: 1;
-            margin-bottom: -60px;
+            max-width: 960px;
+            display: block;
+            margin: 0 auto -100px;
+            cursor: pointer;
         }
 
         .hero-image-wrapper::before {
@@ -551,14 +552,9 @@
             <p class="hero-byline">Case Study by Raoul Kahn</p>
             <p class="hero-subtitle">No Swift experience. No prior App Store submissions. Most of the time was spent planning, not coding. Here's the full story.</p>
 
-            <div class="hero-content">
-                <a href="https://apps.apple.com/app/id6759814216" class="hero-badge-left" aria-label="Download on the App Store">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-                </a>
-                <div class="hero-image-wrapper">
-                    <img src="images/hero-phones.png" alt="Lyst Mode app screenshots" class="hero-image">
-                </div>
-            </div>
+            <a href="https://apps.apple.com/app/id6759814216" target="_blank" rel="noopener noreferrer" class="hero-image-wrapper">
+                <img src="images/hero-phones.png" alt="Lyst Mode app screenshots" class="hero-image">
+            </a>
         </div>
     </section>
 
