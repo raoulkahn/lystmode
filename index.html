@@ -108,7 +108,7 @@
 
         .hero-image-wrapper {
             position: relative;
-            max-width: 960px;
+            max-width: 360px;
             display: block;
             margin: 0 auto -100px;
             cursor: pointer;
@@ -120,18 +120,25 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 80%;
-            height: 80%;
-            background: radial-gradient(ellipse, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
-            filter: blur(40px);
+            width: 160%;
+            height: 100%;
+            background: radial-gradient(ellipse, rgba(0, 212, 255, 0.18) 0%, transparent 70%);
+            filter: blur(50px);
             pointer-events: none;
             z-index: 0;
         }
 
-        .hero-image {
+        .hero-video {
             width: 100%;
             position: relative;
             z-index: 1;
+            border-radius: 44px;
+            overflow: hidden;
+            display: block;
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.06),
+                0 20px 60px rgba(0,0,0,0.6),
+                0 60px 100px rgba(0,0,0,0.3);
         }
 
         .app-store-badge {
@@ -529,9 +536,7 @@
             }
 
             .hero-image-wrapper {
-                margin-left: -12px;
-                margin-right: -12px;
-                max-width: calc(100% + 24px);
+                max-width: 280px;
             }
         }
     </style>
@@ -552,9 +557,11 @@
             <p class="hero-byline">Case Study by Raoul Kahn</p>
             <p class="hero-subtitle">No Swift experience. No prior App Store submissions. Most of the time was spent planning, not coding. Here's the full story.</p>
 
-            <a href="https://apps.apple.com/app/id6759814216" target="_blank" rel="noopener noreferrer" class="hero-image-wrapper">
-                <img src="images/hero-phones.png" alt="Lyst Mode app screenshots" class="hero-image">
-            </a>
+            <div class="hero-image-wrapper">
+                <video class="hero-video" autoplay loop muted playsinline>
+                    <source src="images/lystmode-themes.mov" type="video/mp4">
+                </video>
+            </div>
         </div>
     </section>
 
